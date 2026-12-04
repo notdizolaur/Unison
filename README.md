@@ -45,6 +45,11 @@ is unrecognised, because it isn't code-signed.
 4. If the outputs sound out of step, drag or scroll on the **Delay** box of the ones that play
    early until they match.
 
+## Disclaimer
+
+This is a small personal project I made for myself and some friends, so there will be some rough edges.
+It was built with help from AI tools, mainly Claude Code.
+
 ## Built with
 
 - C# and WPF on [.NET 9](https://dotnet.microsoft.com/)
