@@ -101,7 +101,6 @@
 
                     <!-- Status -->
                     <StackPanel Grid.Row="6" Margin="0,12,0,0">
-                        <TextBlock Text="{Binding Measured}" FontSize="11" Foreground="{StaticResource Accent}" HorizontalAlignment="Center" />
                         <TextBlock Text="{Binding Status}" FontSize="10.5" Foreground="{StaticResource TextFaint}" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                 </Grid>
@@ -127,7 +126,6 @@
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="Auto" />
                     <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
                 </Grid.ColumnDefinitions>
 
                 <Button Style="{StaticResource RoundButton}" Width="44" Height="44" Click="Stop_Click" ToolTip="Stop and go back to the devices">
@@ -137,12 +135,6 @@
 
                 <c:TrackedText Grid.Column="2" Text="{Binding CaptureLine}" Style="{StaticResource Caption}"
                                HorizontalAlignment="Left" Margin="40,0,0,0" />
-
-                <Button Grid.Column="3" Style="{StaticResource PillButton}" Click="Measure_Click"
-                        IsEnabled="{Binding IsMeasuring, Converter={StaticResource Not}}"
-                        ToolTip="While audio plays, silently records for 5 seconds and measures how far behind the capture device each output really is (Bluetooth/hardware latency not included).">
-                    <TextBlock Text="Measure delays" />
-                </Button>
             </Grid>
         </ContentControl>
 

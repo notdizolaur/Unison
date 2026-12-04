@@ -16,8 +16,8 @@ and plays it on as many others as you like: speakers, headphones, a TV, a Blueto
 - **Pick a source and outputs.** Choose the device to capture from, then switch on every output that
   should play it.
 - **Volume per output.** Each output has its own knob, from -50 to +150 %, and a mute button.
-- **Delay sync.** Outputs often lag each other (Bluetooth especially). Add a delay per output by hand,
-  or press **Measure delays** and Unison works it out for you.
+- **Delay sync.** Outputs often lag each other (Bluetooth especially). Add a delay to the faster
+  outputs so they all line up.
 - **Effects.** Reverb, echo, muffle and bass, plus a master volume. Each output has an FX switch, so
   you can use effects on some outputs and keep others clean.
 - **Remembers your setup.** Devices, volumes, delays and effects are saved between runs.
@@ -44,7 +44,8 @@ is unrecognised, because it isn't code-signed. Click **More info → Run anyway*
    Windows is playing on.
 2. Under **Play on**, switch on the outputs that should play it.
 3. Press **Start**. Adjust volume and delay per output, and open **Effects** on the right.
-4. If the outputs sound out of step, press **Measure delays** while something is playing.
+4. If the outputs sound out of step, drag or scroll on the **Delay** box of the ones that play
+   early until they match.
 
 ## Built with
 

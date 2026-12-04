@@ -66,7 +66,6 @@ public partial class MixerScreen : UserControl
     static DeviceModel? ModelOf(object sender) => (sender as FrameworkElement)?.DataContext as DeviceModel;
 
     void Stop_Click(object sender, RoutedEventArgs e) => Controller.Stop();
-    async void Measure_Click(object sender, RoutedEventArgs e) => await Controller.MeasureDelaysAsync();
 
     // ---- Delay pill: scroll or drag left/right; double-click resets to 0 ----
 

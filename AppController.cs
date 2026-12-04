@@ -21,7 +21,7 @@ public sealed class AppController : INotifyPropertyChanged, IDisposable
     readonly DispatcherTimer _meterTimer = new() { Interval = TimeSpan.FromMilliseconds(MeterIntervalMs) };
     int _tick;
     DeviceModel? _source;
-    bool _isRunning, _isMeasuring;
+    bool _isRunning;
 
     public AppController()
     {
@@ -78,7 +78,6 @@ public sealed class AppController : INotifyPropertyChanged, IDisposable
     public string SelectedOutputText => Devices.Count(d => d.IsOn && !d.IsSource).ToString("00");
 
     public bool IsRunning { get => _isRunning; private set => Set(ref _isRunning, value); }
-    public bool IsMeasuring { get => _isMeasuring; private set => Set(ref _isMeasuring, value); }
 
     /// <summary>One line for the mixing screen: "Capturing · Headphone · Realtek Audio · 48 kHz · 2 ch".</summary>
     public string CaptureLine
@@ -224,7 +223,6 @@ public sealed class AppController : INotifyPropertyChanged, IDisposable
         foreach (var d in Devices)
         {
             d.Error = errors.GetValueOrDefault(d);
-            d.Measured = null;
             d.Level = d.Peak = 0;
             if (d.IsOn) ActiveStrips.Add(d);
         }
@@ -258,7 +256,6 @@ public sealed class AppController : INotifyPropertyChanged, IDisposable
         foreach (var d in Devices.Where(d => !d.IsSource).Take(2)) ActiveStrips.Add(d);
         if (Source != null) ActiveStrips.Add(Source);
         foreach (var d in ActiveStrips) d.Status = d.IsSource ? "Direct" : "61 ms buffer · +12 ppm";
-        if (ActiveStrips.FirstOrDefault() is { } first) first.Measured = "Measured 142 ms";
         TagStrips();
         IsRunning = true;
         _meterTimer.Start();
@@ -384,7 +381,6 @@ public sealed class AppController : INotifyPropertyChanged, IDisposable
 
             case nameof(DeviceModel.DelayMs):
                 s.DelayMs = d.DelayMs;
-                d.Measured = null; // an old measurement no longer applies
                 if (_engine.GetStream(d.Id) is { } delayStream) delayStream.DelayMs = d.DelayMs;
                 break;
         }
@@ -422,41 +418,6 @@ public sealed class AppController : INotifyPropertyChanged, IDisposable
             if (stream == null) d.Status = "Off";
             else if (!stream.IsPlaying) d.Status = "Waiting for audio";
             else d.Status = $"{stream.BufferedMs:0} ms buffer · {stream.SpeedAdjustPpm:+0;-0;0} ppm";
-        }
-    }
-
-    // ---------------- Delay measurement ----------------
-
-    public async Task MeasureDelaysAsync()
-    {
-        if (Source == null || IsMeasuring) return;
-        var targets = ActiveStrips.Where(d => !d.IsSource && _engine.GetStream(d.Id) != null).ToList();
-        if (targets.Count == 0) return;
-
-        IsMeasuring = true;
-        foreach (var d in targets) d.Measured = "Measuring…";
-        try
-        {
-            var results = await DelayMeter.MeasureAsync(Source.Device, targets.Select(d => d.Device).ToList());
-            foreach (var d in targets)
-            {
-                d.Measured = results.TryGetValue(d.Id, out var r)
-                    ? r.Problem != null ? "No match" : $"Measured {r.DelayMs:0} ms"
-                    : null;
-            }
-            if (results.Values.Any(r => r.Problem != null))
-                ShowMessage?.Invoke("Some outputs couldn't be measured: " +
-                                    results.Values.First(r => r.Problem != null).Problem +
-                                    ".\nMake sure audio is playing while measuring.");
-        }
-        catch (Exception ex) when (ex is COMException or NotSupportedException or InvalidOperationException)
-        {
-            foreach (var d in targets) d.Measured = null;
-            ShowMessage?.Invoke($"Couldn't measure: {ex.Message}");
-        }
-        finally
-        {
-            IsMeasuring = false;
         }
     }
 

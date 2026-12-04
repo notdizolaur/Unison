@@ -11,7 +11,6 @@ public sealed class DeviceModel : INotifyPropertyChanged
     double _gain, _level, _peak;
     int _delayMs;
     string _status = "";
-    string? _measured;
 
     public DeviceModel(MMDevice device, bool isDefault)
     {
@@ -105,7 +104,6 @@ public sealed class DeviceModel : INotifyPropertyChanged
     public double PeakAge { get; set; }
 
     public string Status { get => _status; set => Set(ref _status, value); }
-    public string? Measured { get => _measured; set => Set(ref _measured, value); }
     public string? Error { get; set; }
 
     /// <summary>"Headphone (Realtek(R) Audio)" → ("Headphone", "Realtek Audio").</summary>
