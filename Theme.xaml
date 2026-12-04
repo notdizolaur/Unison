@@ -1,0 +1,495 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:c="clr-namespace:Unison.Controls">
+
+    <!-- ============ Type ============ -->
+    <FontFamily x:Key="UiFont">Segoe UI Variable Display, Segoe UI</FontFamily>
+
+    <!-- ============ Colours ============ -->
+    <Color x:Key="AccentColor">#FF7A2E</Color>
+    <SolidColorBrush x:Key="Accent" Color="{StaticResource AccentColor}" />
+    <SolidColorBrush x:Key="TextPrimary" Color="#E4E5E8" />
+    <SolidColorBrush x:Key="TextSecondary" Color="#8B8E95" />
+    <SolidColorBrush x:Key="TextFaint" Color="#5B5E64" />
+
+    <!-- Outer body: black anodised aluminium -->
+    <LinearGradientBrush x:Key="ChassisFill" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#1B1C1F" Offset="0" />
+        <GradientStop Color="#101113" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="ChassisEdge" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#3C3E43" Offset="0" />
+        <GradientStop Color="#1A1B1D" Offset="0.08" />
+        <GradientStop Color="#060607" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Raised plates -->
+    <LinearGradientBrush x:Key="PanelFill" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#202124" Offset="0" />
+        <GradientStop Color="#17181A" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="PanelEdge" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#45474D" Offset="0" />
+        <GradientStop Color="#232427" Offset="0.1" />
+        <GradientStop Color="#0B0B0C" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Recesses cut into the metal -->
+    <LinearGradientBrush x:Key="RecessFill" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#08090A" Offset="0" />
+        <GradientStop Color="#111214" Offset="0.5" />
+        <GradientStop Color="#141517" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="RecessEdge" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#000000" Offset="0" />
+        <GradientStop Color="#0C0C0D" Offset="0.6" />
+        <GradientStop Color="#34363B" Offset="1" />
+    </LinearGradientBrush>
+
+    <!-- Machined metal caps (buttons) -->
+    <LinearGradientBrush x:Key="MetalFill" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#34363A" Offset="0" />
+        <GradientStop Color="#1C1D20" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="MetalFillHover" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#3C3E43" Offset="0" />
+        <GradientStop Color="#212226" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="MetalFillPressed" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#151618" Offset="0" />
+        <GradientStop Color="#232427" Offset="1" />
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="MetalEdge" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#5A5D63" Offset="0" />
+        <GradientStop Color="#2A2B2F" Offset="0.25" />
+        <GradientStop Color="#0A0A0B" Offset="1" />
+    </LinearGradientBrush>
+
+    <DropShadowEffect x:Key="RaisedShadow" BlurRadius="12" ShadowDepth="4" Direction="270" Opacity="0.8" Color="Black" />
+    <DropShadowEffect x:Key="PressedShadow" BlurRadius="3" ShadowDepth="1" Direction="270" Opacity="0.7" Color="Black" />
+    <DropShadowEffect x:Key="AccentGlow" BlurRadius="12" ShadowDepth="0" Opacity="1" Color="{StaticResource AccentColor}" />
+
+    <!-- ============ Text ============ -->
+    <Style x:Key="Caption" TargetType="c:TrackedText">
+        <Setter Property="FontSize" Value="9.5" />
+        <Setter Property="Tracking" Value="0.22" />
+        <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+
+    <!-- ============ Raised plate with matte grain ============ -->
+    <Style x:Key="Module" TargetType="ContentControl">
+        <Setter Property="Padding" Value="22" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Grid>
+                        <Border CornerRadius="20" Background="#0A0A0B">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="28" ShadowDepth="10" Direction="270" Opacity="0.75" Color="Black" />
+                            </Border.Effect>
+                        </Border>
+                        <Border CornerRadius="20" Background="{StaticResource PanelFill}" />
+                        <Border CornerRadius="20" Background="{DynamicResource Grain}" />
+                        <Border CornerRadius="20" BorderBrush="{StaticResource PanelEdge}" BorderThickness="1.2" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter />
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============ Recessed plate ============ -->
+    <Style x:Key="Inset" TargetType="ContentControl">
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border CornerRadius="12" Background="{StaticResource RecessFill}"
+                            BorderBrush="{StaticResource RecessEdge}" BorderThickness="1.2" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============ Round machined button ============ -->
+    <Style x:Key="RoundButton" TargetType="ButtonBase">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ButtonBase">
+                    <Grid>
+                        <Ellipse Margin="-3" Fill="{StaticResource RecessFill}" Stroke="{StaticResource RecessEdge}" StrokeThickness="1" />
+                        <Ellipse x:Name="shadow" Fill="Black" Effect="{StaticResource RaisedShadow}" />
+                        <c:MachinedFace x:Name="face" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="face" Property="Opacity" Value="0.85" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="shadow" Property="Effect" Value="{StaticResource PressedShadow}" />
+                            <Setter TargetName="face" Property="Opacity" Value="0.7" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.35" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============ Big machined START button with glowing ring ============ -->
+    <Style x:Key="BigButton" TargetType="Button">
+        <Setter Property="Width" Value="176" />
+        <Setter Property="Height" Value="176" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Ellipse Fill="{StaticResource RecessFill}" Stroke="{StaticResource RecessEdge}" StrokeThickness="1.5" />
+                        <Ellipse x:Name="ring" Margin="8" Stroke="{StaticResource Accent}" StrokeThickness="2" Opacity="0.8">
+                            <Ellipse.Effect>
+                                <DropShadowEffect BlurRadius="22" ShadowDepth="0" Opacity="1" Color="{StaticResource AccentColor}" />
+                            </Ellipse.Effect>
+                        </Ellipse>
+                        <Ellipse x:Name="shadow" Margin="16" Fill="Black">
+                            <Ellipse.Effect>
+                                <DropShadowEffect BlurRadius="24" ShadowDepth="9" Direction="270" Opacity="0.85" Color="Black" />
+                            </Ellipse.Effect>
+                        </Ellipse>
+                        <c:MachinedFace x:Name="face" Margin="16" />
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ring" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="shadow" Property="Effect" Value="{StaticResource PressedShadow}" />
+                            <Setter TargetName="face" Property="Opacity" Value="0.8" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4" />
+                        </Trigger>
+                        <!-- Tag="Loading": dim the light so the progress arc can fill it -->
+                        <Trigger Property="Tag" Value="Loading">
+                            <Setter TargetName="ring" Property="Opacity" Value="0.18" />
+                            <Setter Property="Cursor" Value="Arrow" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============ Pill button (like 400HZ) ============ -->
+    <Style x:Key="PillButton" TargetType="Button">
+        <Setter Property="Height" Value="34" />
+        <Setter Property="Padding" Value="18,0" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}" />
+        <Setter Property="FontSize" Value="11" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="shadow" CornerRadius="17" Background="Black" Effect="{StaticResource RaisedShadow}" />
+                        <Border x:Name="body" CornerRadius="17" Background="{StaticResource MetalFill}"
+                                BorderBrush="{StaticResource MetalEdge}" BorderThickness="1" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="body" Property="Background" Value="{StaticResource MetalFillHover}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="body" Property="Background" Value="{StaticResource MetalFillPressed}" />
+                            <Setter TargetName="shadow" Property="Effect" Value="{StaticResource PressedShadow}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============ Metal toggle switch ============ -->
+    <Style x:Key="Switch" TargetType="ToggleButton">
+        <Setter Property="Width" Value="52" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Grid>
+                        <Border CornerRadius="13" Background="{StaticResource RecessFill}" BorderBrush="{StaticResource RecessEdge}" BorderThickness="1.2" />
+                        <Border x:Name="glow" CornerRadius="2" Height="3" Margin="10,0,28,0" Opacity="0"
+                                Background="{StaticResource Accent}" Effect="{StaticResource AccentGlow}" />
+                        <Grid x:Name="thumb" Width="20" Height="20" Margin="3,0" HorizontalAlignment="Left">
+                            <Grid.RenderTransform>
+                                <TranslateTransform x:Name="thumbShift" />
+                            </Grid.RenderTransform>
+                            <Ellipse Fill="Black" Effect="{StaticResource RaisedShadow}" />
+                            <c:MachinedFace />
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <!-- the thumb slides across (52 - 20 - 2×3 = 26 px) and the light fades in behind it -->
+                        <Trigger Property="IsChecked" Value="True">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="thumbShift" Storyboard.TargetProperty="X" To="26" Duration="0:0:0.22">
+                                            <DoubleAnimation.EasingFunction>
+                                                <BackEase EasingMode="EaseOut" Amplitude="0.35" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="glow" Storyboard.TargetProperty="Opacity" To="1" BeginTime="0:0:0.06" Duration="0:0:0.2" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="thumbShift" Storyboard.TargetProperty="X" To="0" Duration="0:0:0.22">
+                                            <DoubleAnimation.EasingFunction>
+                                                <BackEase EasingMode="EaseOut" Amplitude="0.35" />
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                        <DoubleAnimation Storyboard.TargetName="glow" Storyboard.TargetProperty="Opacity" To="0" Duration="0:0:0.12" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============ Physical push button with headphones (pushed in = playing) ============ -->
+    <Style x:Key="PlayButton" TargetType="ToggleButton">
+        <Setter Property="Width" Value="46" />
+        <Setter Property="Height" Value="46" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Grid>
+                        <!-- the socket the cap sits in -->
+                        <Border CornerRadius="15" Margin="-5" Background="{StaticResource RecessFill}" BorderBrush="{StaticResource RecessEdge}" BorderThickness="1.2" />
+                        <Grid x:Name="cap" RenderTransformOrigin="0.5,0.5">
+                            <Grid.RenderTransform>
+                                <TransformGroup>
+                                    <ScaleTransform x:Name="capScale" />
+                                    <TranslateTransform x:Name="capShift" />
+                                </TransformGroup>
+                            </Grid.RenderTransform>
+                            <Border x:Name="shadow" CornerRadius="11" Background="Black" Effect="{StaticResource RaisedShadow}" />
+                            <Border x:Name="face" CornerRadius="11" Background="{StaticResource MetalFill}"
+                                    BorderBrush="{StaticResource MetalEdge}" BorderThickness="1">
+                                <Viewbox x:Name="icon" Width="20" Height="18">
+                                    <Canvas Width="22" Height="20">
+                                        <Path Data="M3,14 L3,10 A8,8 0 0 1 19,10 L19,14" Stroke="{StaticResource TextPrimary}" StrokeThickness="2"
+                                              StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                                        <Rectangle Canvas.Left="1" Canvas.Top="12" Width="5" Height="7" RadiusX="1.5" RadiusY="1.5" Fill="{StaticResource TextPrimary}" />
+                                        <Rectangle Canvas.Left="16" Canvas.Top="12" Width="5" Height="7" RadiusX="1.5" RadiusY="1.5" Fill="{StaticResource TextPrimary}" />
+                                    </Canvas>
+                                </Viewbox>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="face" Property="Background" Value="{StaticResource MetalFillPressed}" />
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="capScale" Storyboard.TargetProperty="ScaleX" To="0.93" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="capScale" Storyboard.TargetProperty="ScaleY" To="0.93" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="capShift" Storyboard.TargetProperty="Y" To="1.5" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="shadow" Storyboard.TargetProperty="Opacity" To="0.1" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="icon" Storyboard.TargetProperty="Opacity" To="0.28" Duration="0:0:0.12" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="capScale" Storyboard.TargetProperty="ScaleX" To="1" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="capScale" Storyboard.TargetProperty="ScaleY" To="1" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="capShift" Storyboard.TargetProperty="Y" To="0" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="shadow" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
+                                        <DoubleAnimation Storyboard.TargetName="icon" Storyboard.TargetProperty="Opacity" To="1" Duration="0:0:0.12" />
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============ Slim dark scroll bars ============ -->
+    <ControlTemplate x:Key="ScrollThumb" TargetType="Thumb">
+        <Border CornerRadius="4" Background="#34363B" Margin="2" />
+    </ControlTemplate>
+    <Style TargetType="ScrollBar">
+        <Setter Property="Background" Value="Transparent" />
+        <Style.Triggers>
+            <Trigger Property="Orientation" Value="Horizontal">
+                <Setter Property="Height" Value="12" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ScrollBar">
+                            <Track x:Name="PART_Track">
+                                <Track.Thumb>
+                                    <Thumb Template="{StaticResource ScrollThumb}" />
+                                </Track.Thumb>
+                            </Track>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+            <Trigger Property="Orientation" Value="Vertical">
+                <Setter Property="Width" Value="12" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ScrollBar">
+                            <Track x:Name="PART_Track" IsDirectionReversed="True">
+                                <Track.Thumb>
+                                    <Thumb Template="{StaticResource ScrollThumb}" />
+                                </Track.Thumb>
+                            </Track>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- ============ Icons ============ -->
+    <Style x:Key="Icon" TargetType="Path">
+        <Setter Property="Stroke" Value="{StaticResource TextPrimary}" />
+        <Setter Property="StrokeThickness" Value="1.8" />
+        <Setter Property="StrokeStartLineCap" Value="Round" />
+        <Setter Property="StrokeEndLineCap" Value="Round" />
+        <Setter Property="StrokeLineJoin" Value="Round" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="Width" Value="12" />
+        <Setter Property="Height" Value="12" />
+    </Style>
+    <Style x:Key="FilledIcon" TargetType="Path">
+        <Setter Property="Fill" Value="{StaticResource TextPrimary}" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="Width" Value="9" />
+        <Setter Property="Height" Value="10" />
+    </Style>
+
+    <!-- ============ Ribbon: a tall pull-tab at the edge of a panel that flips to the next panel ============ -->
+    <!-- Content = label. Tag="Left" points the arrows left (back), anything else points right. -->
+    <DrawingBrush x:Key="Hatch" TileMode="Tile" Viewport="0,0,9,9" ViewportUnits="Absolute" Stretch="None">
+        <DrawingBrush.Drawing>
+            <GeometryDrawing Geometry="M0,0 L9,9">
+                <GeometryDrawing.Pen>
+                    <Pen Brush="#2A2C31" Thickness="1.2" />
+                </GeometryDrawing.Pen>
+            </GeometryDrawing>
+        </DrawingBrush.Drawing>
+    </DrawingBrush>
+
+    <Style x:Key="Ribbon" TargetType="Button">
+        <Setter Property="Width" Value="50" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <!-- recessed channel with a hatched grip -->
+                        <Border CornerRadius="14" Background="{StaticResource RecessFill}" BorderBrush="{StaticResource RecessEdge}" BorderThickness="1.2" />
+                        <Border x:Name="hatch" CornerRadius="12" Margin="4" Background="{StaticResource Hatch}" Opacity="0.7">
+                            <Border.OpacityMask>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#00000000" Offset="0" />
+                                    <GradientStop Color="#FF000000" Offset="0.12" />
+                                    <GradientStop Color="#FF000000" Offset="0.88" />
+                                    <GradientStop Color="#00000000" Offset="1" />
+                                </LinearGradientBrush>
+                            </Border.OpacityMask>
+                        </Border>
+
+                        <!-- thin light along the channel, brighter on hover -->
+                        <Border x:Name="light" Width="2" CornerRadius="1" Margin="0,26" Background="{StaticResource Accent}" Opacity="0.25" />
+
+                        <!-- raised metal tab with the label -->
+                        <Grid x:Name="tab" Width="36" VerticalAlignment="Center">
+                            <Border CornerRadius="10" Background="Black" Effect="{StaticResource RaisedShadow}" />
+                            <Border x:Name="tabFace" CornerRadius="10" Background="{StaticResource MetalFill}" BorderBrush="{StaticResource MetalEdge}" BorderThickness="1" Padding="0,14">
+                                <StackPanel HorizontalAlignment="Center">
+                                    <Path x:Name="arrow1" Data="M0,0 L5,5 L0,10" Width="6" Height="10" Stroke="{StaticResource Accent}" StrokeThickness="1.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5" />
+                                    <!-- label turned on its side; the canvas doesn't clip it -->
+                                    <Canvas Width="14" Height="96" Margin="0,12">
+                                        <ContentPresenter Canvas.Left="-41" Canvas.Top="41" Width="96" Height="14"
+                                                          RenderTransformOrigin="0.5,0.5">
+                                            <ContentPresenter.RenderTransform>
+                                                <RotateTransform Angle="90" />
+                                            </ContentPresenter.RenderTransform>
+                                        </ContentPresenter>
+                                    </Canvas>
+                                    <Path x:Name="arrow2" Data="M0,0 L5,5 L0,10" Width="6" Height="10" Stroke="{StaticResource Accent}" StrokeThickness="1.8"
+                                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" HorizontalAlignment="Center" RenderTransformOrigin="0.5,0.5" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="Left">
+                            <Setter TargetName="arrow1" Property="RenderTransform">
+                                <Setter.Value><ScaleTransform ScaleX="-1" /></Setter.Value>
+                            </Setter>
+                            <Setter TargetName="arrow2" Property="RenderTransform">
+                                <Setter.Value><ScaleTransform ScaleX="-1" /></Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="light" Property="Opacity" Value="0.9" />
+                            <Setter TargetName="light" Property="Effect" Value="{StaticResource AccentGlow}" />
+                            <Setter TargetName="hatch" Property="Opacity" Value="1" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="tabFace" Property="Opacity" Value="0.85" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>
