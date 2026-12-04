@@ -10,14 +10,14 @@
 
 ## What it does
 
-Windows only plays sound on one device at a time. Unison takes everything playing on one device
-and plays it on as many others as you like: speakers, headphones, a TV, a Bluetooth speaker.
+Windows only plays sound on one device at a time. This small app takes everything playing on one device
+and plays it on as many others as you like: speakers, headphones, a TV, a Bluetooth speaker, without limits.
+Additionally, you also have a few funky effects to add to the playback.
 
-- **Pick a source and outputs.** Choose the device to capture from, then switch on every output that
-  should play it.
-- **Volume per output.** Each output has its own knob, from -50 to +150 %, and a mute button.
-- **Delay sync.** Outputs often lag each other (Bluetooth especially). Add a delay to the faster
-  outputs so they all line up.
+- **Pick a source and outputs.** Choose the device to capture the audio from, then switch on every output that
+  should play it. It has to be selected as the output device in Windows or whatever source you want to mirror the sound from.
+- **Volume per output.** Each output has its own separate volume.
+- **Delay sync.** Outputs often lag each other (Bluetooth especially). The app figures out a delay per-device and plays the sound accordingly.
 - **Effects.** Reverb, echo, muffle and bass, plus a master volume. Each output has an FX switch, so
   you can use effects on some outputs and keep others clean.
 - **Remembers your setup.** Devices, volumes, delays and effects are saved between runs.
@@ -26,17 +26,15 @@ and plays it on as many others as you like: speakers, headphones, a TV, a Blueto
 
 ## Which version to download
 
-Go to [Releases](../../releases) and download **one** of these:
+Go to [Releases](../../releases) and download one of these:
 
 | File | Size | Pick it if |
 |---|---|---|
 | **`Unison.exe`** | ~60 MB | You're not sure. Works on any 64-bit Windows 10/11 PC, nothing else to install. |
 | **`Unison-small.exe`** | ~2 MB | You already have the [.NET Desktop Runtime](https://dotnet.microsoft.com/download/dotnet) (x64), version 9 or newer, or don't mind installing it once. If it's missing, Windows offers the download when you open the app. |
 
-Both are the same app. The big one just has .NET built in.
-
-There's no installer: put the file anywhere and run it. Windows SmartScreen may warn that the app
-is unrecognised, because it isn't code-signed. Click **More info → Run anyway**.
+There's no installer, you can just run it. Windows SmartScreen may warn that the app
+is unrecognised, because it isn't code-signed.
 
 ## How to use it
 
