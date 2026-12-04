@@ -31,7 +31,7 @@ Go to [Releases](../../releases) and download **one** of these:
 | File | Size | Pick it if |
 |---|---|---|
 | **`Unison.exe`** | ~60 MB | You're not sure. Works on any 64-bit Windows 10/11 PC, nothing else to install. |
-| **`Unison-small.exe`** | ~2 MB | You already have the [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0) (x64), or don't mind installing it once. If it's missing, Windows offers the download when you open the app. |
+| **`Unison-small.exe`** | ~2 MB | You already have the [.NET Desktop Runtime](https://dotnet.microsoft.com/download/dotnet) (x64), version 9 or newer, or don't mind installing it once. If it's missing, Windows offers the download when you open the app. |
 
 Both are the same app. The big one just has .NET built in.
 
@@ -62,6 +62,6 @@ Needs the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0).
 # Standalone (Unison.exe)
 dotnet publish Unison.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
 
-# Small (needs the .NET 9 Desktop Runtime)
+# Small (needs the .NET Desktop Runtime 9 or newer)
 dotnet publish Unison.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true
 ```

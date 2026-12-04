@@ -9,6 +9,8 @@
     <RootNamespace>Unison</RootNamespace>
     <AssemblyName>Unison</AssemblyName>
     <ApplicationIcon>Assets\Unison.ico</ApplicationIcon>
+    <!-- Without .NET bundled, run on .NET 9 or any newer desktop runtime that's installed. -->
+    <RollForward>Major</RollForward>
   </PropertyGroup>
 
   <ItemGroup>
