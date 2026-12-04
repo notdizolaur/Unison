@@ -1,23 +1,67 @@
-# Unison
+<p align="center">
+  <img src="Assets/Unison-256.png" width="128" alt="Unison logo">
+</p>
 
-Plays the sound from one audio device on several outputs at once (speakers, headphones, a second PC's
-audio, …), with volume, delay sync and effects for each output.
+<h1 align="center">Unison</h1>
 
-## Install
+<p align="center">Play your PC's sound on several speakers and headphones at once, in sync.</p>
 
-Download `Unison.exe` from the latest release and run it. Nothing else to install (Windows 10/11, 64-bit).
-Windows SmartScreen may warn that the app is unrecognised: click **More info → Run anyway**.
+![Unison mixer](docs/mixer.png)
 
-## Use
+## What it does
 
-1. Under **Capture from**, pick the device whose sound you want to share.
-2. Under **Play on**, switch on every output that should play it.
-3. Press **Start**. Use **Measure delays** to line the outputs up so they play in sync.
+Windows only plays sound on one device at a time. Unison takes everything playing on one device
+and plays it on as many others as you like: speakers, headphones, a TV, a Bluetooth speaker.
 
-## Build
+- **Pick a source and outputs.** Choose the device to capture from, then switch on every output that
+  should play it.
+- **Volume per output.** Each output has its own knob, from -50 to +150 %, and a mute button.
+- **Delay sync.** Outputs often lag each other (Bluetooth especially). Add a delay per output by hand,
+  or press **Measure delays** and Unison works it out for you.
+- **Effects.** Reverb, echo, muffle and bass, plus a master volume. Each output has an FX switch, so
+  you can use effects on some outputs and keep others clean.
+- **Remembers your setup.** Devices, volumes, delays and effects are saved between runs.
 
-Needs the .NET 9 SDK.
+![Device screen](docs/devices.png)
 
-```
+## Which version to download
+
+Go to [Releases](../../releases) and download **one** of these:
+
+| File | Size | Pick it if |
+|---|---|---|
+| **`Unison.exe`** | ~60 MB | You're not sure. Works on any 64-bit Windows 10/11 PC, nothing else to install. |
+| **`Unison-small.exe`** | ~2 MB | You already have the [.NET 9 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/9.0) (x64), or don't mind installing it once. If it's missing, Windows offers the download when you open the app. |
+
+Both are the same app. The big one just has .NET built in.
+
+There's no installer: put the file anywhere and run it. Windows SmartScreen may warn that the app
+is unrecognised, because it isn't code-signed. Click **More info → Run anyway**.
+
+## How to use it
+
+1. Under **Capture from**, pick the device whose sound you want to share. This is usually the one
+   Windows is playing on.
+2. Under **Play on**, switch on the outputs that should play it.
+3. Press **Start**. Adjust volume and delay per output, and open **Effects** on the right.
+4. If the outputs sound out of step, press **Measure delays** while something is playing.
+
+## Built with
+
+- C# and WPF on [.NET 9](https://dotnet.microsoft.com/)
+- [NAudio](https://github.com/naudio/NAudio) (WASAPI): loopback capture of the source device and
+  playback on each output. Each output is resampled to its own format and its speed is nudged by
+  up to ±0.5 % so it doesn't drift out of sync.
+- Settings are stored in `%AppData%\Unison\settings.json`.
+
+## Building from source
+
+Needs the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0).
+
+```powershell
+# Standalone (Unison.exe)
 dotnet publish Unison.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
+
+# Small (needs the .NET 9 Desktop Runtime)
+dotnet publish Unison.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true
 ```
